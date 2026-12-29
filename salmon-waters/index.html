@@ -6,12 +6,32 @@
 <title>Salmon Waters has moved</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://salmonwaters.ca/">
-<script>
-  // Old addresses: /salmon-waters/<path>?<query> -> https://salmonwaters.ca/<path>?<query> (old ?r=&w= links still read there).
-  var p = location.pathname;
-  if (p.indexOf('/salmon-waters') === 0) location.replace('https://salmonwaters.ca' + (p.slice('/salmon-waters'.length) || '/') + location.search + location.hash);
-</script>
-<style>body{font:16px/1.5 system-ui,sans-serif;background:#0d1317;color:#e6ece7;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px;text-align:center}a{color:#74b6e0}</style>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;background:#0d1317;color:#e6ece7;display:grid;place-items:center;min-height:100vh;min-height:100dvh;margin:0;padding:24px;box-sizing:border-box}
+main{max-width:30rem}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 16px}
+ul{margin:0;padding-left:1.2em}
+li{margin-bottom:8px}
+.go{display:block;background:#74b6e0;color:#0d1317;font-weight:600;text-align:center;text-decoration:none;padding:14px 18px;border-radius:10px;margin:24px 0}
+.go:focus-visible{outline:3px solid #e6ece7;outline-offset:3px}
+</style>
 </head>
-<body><p>Salmon Waters has moved to <a href="https://salmonwaters.ca/">salmonwaters.ca</a>.</p></body>
+<body>
+<main>
+<h1>Salmon Waters has moved</h1>
+<p>The map now lives at <b>salmonwaters.ca</b>. This old address closes on March 31, 2027.</p>
+<a class="go" id="go" href="https://salmonwaters.ca/">Open salmonwaters.ca</a>
+<p>So you can find it again:</p>
+<ul>
+<li><b>Bookmark:</b> open the new site and save that page instead of this one.</li>
+<li><b>Home-screen icon:</b> remove the old one, then add the new site to your home screen.</li>
+</ul>
+</main>
+<script>
+  // Old addresses keep their place: /salmon-waters/<path>?<query> links to https://salmonwaters.ca/<path>?<query>.
+  var p = location.pathname;
+  if (/^\/salmon-waters(\/|$)/.test(p)) document.getElementById('go').href = 'https://salmonwaters.ca' + (p.slice('/salmon-waters'.length) || '/') + location.search + location.hash;
+</script>
+</body>
 </html>
